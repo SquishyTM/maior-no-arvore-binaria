@@ -6,18 +6,32 @@
 #define MAX_NOS 255
 #define VAZIO INT_MIN //valor usado internamente para marcar os nos informados como * (subarvore vazia)
 
+
+
 typedef struct sNoA {
     int info;
     struct sNoA *esq;
     struct sNoA *dir;
 } TNoA;
 
+TNoA *buscaNo(TNoA *a, TNoA *maior_val){
+    if (a->info > maior_val->info)
+        maior_val = a;
+    if (a->esq != NULL)
+        maior_val = buscaNo(a->esq, maior_val);
+    if (a->dir != NULL)
+        maior_val = buscaNo(a->dir, maior_val);
+    return(maior_val);
+}
+
 TNoA *maior(TNoA *a) {
-    //TODO: Implementar essa função
-    //Ela recebe a raiz da árvore
-    //Ela retorna um ponteiro para o nó que contém o maior valor da árvore
-    //(ou NULL, caso a árvore esteja vazia)
-    return NULL;
+    if (a != NULL){
+        TNoA* maior_val;
+        maior_val = (TNoA *) malloc(sizeof (TNoA));
+        maior_val->info = 0;
+        return buscaNo(a, maior_val);
+    } else
+        return NULL;
 }
 
 TNoA *inicializa(void) {
